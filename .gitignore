@@ -22,3 +22,9 @@ data/*.csv
 # Temporary files
 *.log
 .DS_Store
+# Python compiled files
+*.py[cod]
+
+# Temporary and system files
+*.tmp
+Thumbs.db
