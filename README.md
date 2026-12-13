@@ -4,14 +4,15 @@
 
 An end-to-end Customer Churn Analysis project designed to identify customer churn patterns, understand the factors associated with customer attrition, and generate actionable business recommendations.
 
-The project uses Python, MySQL, Power BI, and Apache PySpark to perform data cleaning, exploratory data analysis, SQL-based analysis, visualization, and distributed data processing.
+The project combines Python, MySQL, Power BI, and Apache PySpark to perform data cleaning, exploratory data analysis, SQL-based analysis, visualization, and data processing.
 
 ## Technology Stack
 
 - **Python:** Data cleaning and exploratory data analysis
+- **Pandas & NumPy:** Data manipulation and analysis
 - **MySQL:** Data storage and business analysis using SQL
 - **Power BI:** Interactive dashboard and data visualization
-- **Apache PySpark:** Large-scale data processing and churn analysis
+- **Apache PySpark:** Data processing and churn analysis
 - **Git & GitHub:** Version control and project management
 
 ## Project Structure
@@ -19,9 +20,9 @@ The project uses Python, MySQL, Power BI, and Apache PySpark to perform data cle
 ```text
 Customer Churn Analysis/
 │
-├── data/
-├── notebooks/
-├── powerbi/
+├── data/                         # Local datasets and generated data
+├── notebooks/                    # Exploratory analysis notebooks (if present)
+├── scripts/                      # SQL analysis scripts
 ├── pyspark/
 │   └── churn_pipeline.py
 ├── reports/
@@ -30,9 +31,9 @@ Customer Churn Analysis/
 │   │   ├── churn_by_internet.csv
 │   │   ├── churn_by_payment.csv
 │   │   └── churn_by_tenure.csv
-│   └── Customer_Churn_Analysis.pbix
-├── sql/
-│   └── all_churn_scripts.sql
+│   ├── Customer_Churn_Analysis.pbix
+│   └── business_recommendations.md
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
@@ -74,9 +75,15 @@ Customer Churn Analysis/
 4. Promote automatic payment options.
 5. Monitor early customer engagement to identify potential churn risks.
 
+Detailed recommendations are available in `reports/business_recommendations.md`.
+
 ## PySpark Analysis
 
-Apache PySpark is used to process customer data and generate aggregated churn reports.
+Apache PySpark is used to process customer data through a Bronze-Silver-Gold architecture.
+
+- **Bronze Layer:** Stores the raw customer data.
+- **Silver Layer:** Cleans and prepares customer data.
+- **Gold Layer:** Generates aggregated churn analysis.
 
 The pipeline generates four CSV reports:
 
@@ -89,23 +96,51 @@ These reports are stored in `reports/pyspark_results/`.
 
 ## How to Run
 
-1. Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Sanchitaaaaaa/Customer-Churn-Analysis.git
 ```
 
-2. Navigate to the project directory.
+### 2. Navigate to the project directory
 
-3. Set up the Python virtual environment and install the required dependencies.
+```bash
+cd Customer-Churn-Analysis
+```
 
-4. Run the PySpark pipeline:
+### 3. Create and activate a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Prepare the dataset
+
+The original dataset is maintained locally and is not included in this repository.
+
+Place the customer churn CSV file in the expected `data/` directory using the filename required by the PySpark pipeline.
+
+### 6. Run the PySpark pipeline
 
 ```bash
 python pyspark/churn_pipeline.py
 ```
 
-5. Open the Power BI report:
+### 7. Open the Power BI dashboard
+
+Open:
 
 `reports/Customer_Churn_Analysis.pbix`
 
