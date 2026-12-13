@@ -28,3 +28,7 @@ data/*.csv
 # Temporary and system files
 *.tmp
 Thumbs.db
+# PySpark generated data
+data/bronze/
+data/silver/
+data/gold/
